@@ -1,6 +1,7 @@
 public class Test {
 
-    public static int add(int a, int b) {
+    // Renamed method (addNumbers -> sum)
+    public static int sum(int a, int b) {
         return a + b;
     }
 
@@ -16,39 +17,45 @@ public class Test {
         if (b != 0) {
             return a / b;
         }
-        return 0;
+        return -1;
     }
 
-    public static void printResult(int result) {
-        System.out.println("Result = " + result);
+    public static void showResult(int result) {
+        System.out.println("Output = " + result);
+    }
+
+    // Extracted method (new refactoring)
+    public static void printIndex() {
+        for (int i = 0; i < 10; i++) {
+            System.out.println("Index i = " + i);
+        }
     }
 
     public static void main(String[] args) {
 
-        int x = 10;
+        int x = 20;
         int y = 5;
 
-        int sum = add(x, y);
-        printResult(sum);
+        int sumResult = sum(x, y);
+        showResult(sumResult);
 
-        int diff = subtract(x, y);
-        printResult(diff);
+        int diffResult = subtract(x, y);
+        showResult(diffResult);
 
-        int mul = multiply(x, y);
-        printResult(mul);
+        int mulResult = multiply(x, y);
+        showResult(mulResult);
 
-        int div = divide(x, y);
-        printResult(div);
+        int divResult = divide(x, y);
+        showResult(divResult);
 
-        for (int i = 0; i < 5; i++) {
-            System.out.println("Loop i = " + i);
+        // method call instead of loop (refactoring)
+        printIndex();
+
+        int totalSum = 0;
+        for (int i = 1; i <= 20; i++) {
+            totalSum = totalSum + i;
         }
 
-        int total = 0;
-        for (int i = 1; i <= 10; i++) {
-            total = total + i;
-        }
-
-        System.out.println("Total = " + total);
+        System.out.println("Final Total = " + totalSum);
     }
 }
